@@ -19,6 +19,14 @@
 
 ## Wichtige Hinweise
 
+- **Port:** Die App lauscht auf Port **8000**. In Coolify unter
+  „Domains & Ports" für den `app`-Service den Port **8000** eintragen
+  (nicht 80!). Coolifys Proxy leitet dann `https://deine-domain` dorthin.
+- **Erreichbarkeit beim ersten Start:** Der Container startet sofort und
+  lädt die ~6 GB an Modellen **im Hintergrund** nach. Die Domain ist also
+  direkt erreichbar; bis die Downloads fertig sind, zeigt die App einen
+  „wird geladen"-Hinweis und Scans schlagen mit klarer Fehlermeldung fehl.
+  Erste Ladezeit: je nach Anbindung 10–60 Minuten. Logs: `[models] …`.
 - **Ressourcen:** Die Erkennung läuft auf CPU. Planen Sie für den App-Container
   mindestens **4 CPU-Kerne und 8 GB RAM** ein; die Sütterlin-Engine (1B-VLM)
   braucht auf CPU einige Minuten pro Seite. GPU wird nicht benötigt.

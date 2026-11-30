@@ -18,6 +18,17 @@ let lastResult = null;
 let targetMode = 'both';
 let pollTimer = null;
 
+// Modell-Status beim Laden prüfen (während Docker-Downloads laufen kann das fehlen)
+fetch('/api/health').then(r => r.json()).then(h => {
+  const missing = [];
+  if (!h.kraken_model) missing.push('Kraken-Modell');
+  if (!h.kurrent_gguf) missing.push('Sütterlin-Modell (GGUF)');
+  if (!h.ollama) missing.push('Übersetzung (Ollama)');
+  if (missing.length) {
+    status(`⏳ Noch nicht bereit, wird geladen: ${missing.join(', ')} — bitte später erneut versuchen.`);
+  }
+}).catch(() => {});
+
 dropzone.addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0]); });
 ['dragover', 'dragleave', 'drop'].forEach(ev =>

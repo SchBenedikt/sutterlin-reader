@@ -16,8 +16,8 @@ services:
       - models_data:/data/models
       - jobs_data:/data/jobs
     depends_on:
-      ollama-pull:
-        condition: service_completed_successfully
+      ollama:
+        condition: service_started
     restart: unless-stopped
 
   ollama:
