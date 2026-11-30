@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sütterlin Reader – alte Handschriften lesen</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>📜 Sütterlin Reader</h1>
+  <p class="sub">Foto hochladen → Kurrent/Sütterlin erkennen → Wörter antippen für Übersetzung</p>
+</header>
+
+<section id="upload-panel">
+  <div id="dropzone">
+    <p>📷 Seite hier ablegen oder klicken zum Auswählen</p>
+    <p class="hint">JPEG, PNG, WebP · max. 40 MB · möglichst gerade, gut ausgeleuchtet</p>
+    <input type="file" id="file-input" accept="image/*" hidden>
+  </div>
+  <div id="preview-wrap" hidden>
+    <img id="preview-img" alt="Vorschau des Uploads">
+    <div id="preview-name"></div>
+  </div>
+  <div class="controls">
+    <label>Modus
+      <select id="engine">
+        <option value="auto">Auto (schnell, mit Fallback)</option>
+        <option value="verify">Verify (beide Modelle, beste Wahl)</option>
+        <option value="sutterlin">Sütterlin (Kurrent Transcriber 1B, langsamer)</option>
+        <option value="kraken">Kurrent 19. Jh. (schnell)</option>
+      </select>
+    </label>
+    <label>Übersetzung
+      <select id="target">
+        <option value="both">Englisch + modernes Deutsch</option>
+        <option value="english">Nur Englisch</option>
+        <option value="modern">Nur modernes Deutsch</option>
+      </select>
+    </label>
+    <button id="scan-btn" disabled>🔍 Erkennen</button>
+  </div>
+  <div id="status"></div>
+  <div id="progress-panel" hidden>
+    <div id="progress-stage"></div>
+    <div id="progress-log"></div>
+    <div id="progress-live" hidden></div>
+  </div>
+</section>
+
+<section id="result-panel" hidden>
+  <div id="viewer-wrap">
+    <div id="viewer">
+      <img id="page-img" alt="Dokument">
+      <svg id="overlay"></svg>
+    </div>
+    <div id="word-panel">
+      <button id="close-panel" title="Schließen">✕</button>
+      <div id="wp-empty">Wort antippen, um Transkription und Übersetzung zu sehen.</div>
+      <div id="wp-content" hidden>
+        <div class="wp-original" id="wp-original"></div>
+        <div class="wp-row" id="wp-row-modern"><span class="lbl">Modernes Deutsch</span><span id="wp-modern"></span></div>
+        <div class="wp-row" id="wp-row-english"><span class="lbl">English</span><span id="wp-english"></span></div>
+        <div class="wp-row" id="wp-note-row" hidden><span class="lbl">Hinweis</span><span id="wp-note"></span></div>
+        <div class="wp-line"><span class="lbl">Zeile</span><span id="wp-line"></span></div>
+      </div>
+    </div>
+  </div>
+  <div id="transcript">
+    <h2>Transkript
+      <button id="dl-txt" class="ghost" title="Transkript als Textdatei laden">⬇ TXT</button>
+      <button id="copy-txt" class="ghost" title="Transkript kopieren">⧉ Kopieren</button>
+    </h2>
+    <div id="transcript-lines"></div>
+  </div>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+backend/.venv
+models/kraken-german-xix-v1
+models/kurrent-transcriber-gguf
+models/llama
+models/llama.tar.gz
+models/translations_cache.json
+testdata
+jobs_data
+*.log
+.git

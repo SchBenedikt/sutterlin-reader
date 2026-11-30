@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Modelle & Laufzeitdaten (zu groß / werden heruntergeladen)
+models/kraken-german-xix-v1/
+models/kurrent-transcriber-gguf/
+models/llama/
+models/llama.tar.gz
+models/translations_cache.json
+jobs_data/
+
+# Sonstiges
+*.log
+.DS_Store
