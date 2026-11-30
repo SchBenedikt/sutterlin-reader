@@ -25,6 +25,12 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
+try:  # HEIC/HEIF (iPhone-Fotos) lesbar machen
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except Exception:
+    pass
+
 import translate as tr
 import wordseg
 
